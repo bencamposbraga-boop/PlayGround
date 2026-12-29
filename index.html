@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember & Iron</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◆</span><span>EMBER &amp; IRON</span></div>
+      <div class="quest-head"><span id="questTitle">THE ASHEN ROAD</span><span id="questStep">Find the bridge</span></div>
+      <div class="top-actions"><button id="saveBtn" title="Save game">SAVE</button><button id="soundBtn" title="Toggle sound">♪</button></div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="left-panel panel">
+        <div class="portrait-row">
+          <div class="portrait"><div class="helmet"></div><div class="face"></div></div>
+          <div><div class="eyebrow">HERO</div><h2>ROWAN</h2><div class="level" id="levelText">LEVEL 1</div></div>
+        </div>
+        <div class="stat-block">
+          <div class="bar-label"><span>HEALTH</span><b id="hpText">40 / 40</b></div>
+          <div class="bar hp"><i id="hpBar"></i></div>
+          <div class="bar-label"><span>FOCUS</span><b id="mpText">20 / 20</b></div>
+          <div class="bar mp"><i id="mpBar"></i></div>
+        </div>
+        <div class="attributes">
+          <div><span>⚔</span><b id="atkText">7</b><small>ATTACK</small></div>
+          <div><span>◆</span><b id="defText">4</b><small>ARMOR</small></div>
+          <div><span>✦</span><b id="xpText">0</b><small>EXPERIENCE</small></div>
+        </div>
+        <div class="bag">
+          <div class="bag-head"><span>POTIONS</span><b id="potionCount">3</b></div>
+          <button class="potion" id="potionBtn"><span class="vial"></span><span>HEALING TONIC<small>Restore 18 HP</small></span><b id="potionKey">Q</b></button>
+        </div>
+        <div class="coords"><span id="areaName">THE ASHEN ROAD</span><span id="coordText">X 4 · Y 5</span></div>
+      </aside>
+
+      <section class="world-wrap">
+        <canvas id="game" width="720" height="540"></canvas>
+        <div class="world-vignette"></div>
+        <div class="zone-label" id="zoneLabel">ASHEN ROAD</div>
+        <div id="message" class="message hidden"></div>
+        <div class="controls-hint"><span>MOVE <b>WASD</b></span><span>ATTACK <b>SPACE</b></span><span>TONIC <b>Q</b></span></div>
+      </section>
+
+      <aside class="right-panel panel">
+        <div class="panel-tabs"><button class="active">INVENTORY</button><button id="journalTab">JOURNAL</button></div>
+        <div id="inventoryView">
+          <div class="section-title"><span>EQUIPPED</span><span class="dot"></span></div>
+          <div class="equipment">
+            <div class="equip-slot"><span class="slot-icon sword"></span><div><small>WEAPON</small><b>Iron Longsword</b></div><em>+7</em></div>
+            <div class="equip-slot"><span class="slot-icon shield"></span><div><small>ARMOR</small><b>Ranger Mail</b></div><em>+4</em></div>
+          </div>
+          <div class="section-title"><span>TRAVEL PACK</span><span id="packCount">3 / 12</span></div>
+          <div class="items" id="itemGrid"></div>
+          <div class="section-title"><span>QUEST ITEMS</span></div>
+          <div class="quest-item"><span class="sigil">✣</span><div><b>Wayfarer's Token</b><small>Marked by the old road</small></div></div>
+        </div>
+        <div id="journalView" class="hidden">
+          <div class="section-title"><span>JOURNAL</span></div>
+          <div class="journal-entry active"><b>01 · The Ashen Road</b><p>Reach the ruined bridge and find the gatekeeper.</p></div>
+          <div class="journal-entry" id="bountyEntry"><b>02 · Wraith Bounty</b><p>Defeat 3 wraiths roaming the ruins.</p></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="combatModal" class="combat-modal hidden">
+    <div class="combat-card">
+      <div class="enemy-name"><span>HOSTILE ENCOUNTER</span><b id="enemyName">ASH WRAITH</b></div>
+      <div class="enemy-visual" id="enemyVisual"><div class="enemy-eye left"></div><div class="enemy-eye right"></div></div>
+      <div class="enemy-hp"><span>VITALITY</span><div class="bar enemy"><i id="enemyHpBar"></i></div></div>
+      <div class="combat-actions">
+        <button id="attackBtn"><span>⚔</span><b>STRIKE</b><small>Deal damage</small></button>
+        <button id="focusBtn"><span>✦</span><b>FOCUS</b><small>Restore 8 focus</small></button>
+        <button id="tonicBtn"><span class="vial small"></span><b>TONIC</b><small id="modalPotionCount">3 remaining</small></button>
+      </div>
+      <button class="flee-btn" id="fleeBtn">FLEE</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
